@@ -357,6 +357,7 @@
       '<p class="sub" style="color:var(--muted)">מסלול A1→C2 · תרגול יומיומי · שיחה · חזרה · דקדוק</p></div>' +
       continueHtml +
       (window.RLPath ? RLPath.homeMenuHtml() : '<div id="home-extra-menu"></div>') +
+      (window.RLBoost ? RLBoost.homeHtml() : "") +
       '<div class="card">' +
       "<h2>ההתקדמות שלך</h2>" +
       '<p class="sub">אתה בשיעור ' +
@@ -400,6 +401,7 @@
 
     wireBackupCard();
     if (window.RLPath) RLPath.wireHome(appEl, { step: pathStep, next: next });
+    if (window.RLBoost) RLBoost.wireHome(appEl, { navigate: navigate, showNav: showNav });
 
     const tipX = qs("#tip-x");
     if (tipX) {

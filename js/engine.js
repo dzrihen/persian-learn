@@ -720,6 +720,7 @@
     if (!/^(SRS|GRAM|TEST)$/.test(String(lesson.level || ""))) exercises = mixNewTypes(exercises);
     exercises = faNoDialogue(exercises);
     if (global.RLPractice && RLPractice.augment) exercises = RLPractice.augment(lesson, exercises, ramp);
+    try { if (global.RLBoost && RLBoost.augment) exercises = RLBoost.augment(lesson, exercises); } catch (e) {}
     return exercises;
   }
 
@@ -744,6 +745,7 @@
     } catch (e) {}
     // SRS-due / mistake items + speaking check mixed into regular lessons (js/practice.js)
     try { if (global.RLPractice && RLPractice.augment) exercises = RLPractice.augment(lesson, exercises, ramp); } catch (e) {}
+    try { if (global.RLBoost && RLBoost.augment) exercises = RLBoost.augment(lesson, exercises); } catch (e) {}
     let idx = 0;
     let mistakes = 0;
     let hearts = 5;
@@ -1031,6 +1033,7 @@
         isBusy: () => busy, ttsButton: ttsButton, autoPlay: scheduleAutoPlay, sentenceTl: sentenceTlEl, markTarget: markTarget,
         targetText: targetText, el: el, escapeHtml: escapeHtml,
       });
+      else if (global.RLBoost && RLBoost.canRender(type)) RLBoost.render(card, ex, { succeed: succeed, fail: (d) => failAndMaybeRetry(d, () => render()), isBusy: () => busy, ttsButton: ttsButton, autoPlay: scheduleAutoPlay, sentenceTl: sentenceTlEl, markTarget: markTarget, targetText: targetText, el: el, escapeHtml: escapeHtml });
       else if (type === "speak_repeat") renderSpeak(card, ex);
       else if (type === "alphabet") renderAlphabet(card, ex);
       else {
@@ -1372,6 +1375,9 @@
       if (ex.translit) {
         const t = translitLine(ex.translit);
         if (t) card.appendChild(t);
+      } else {
+        const t2 = sentenceTlEl(ex.ru, "reveal-tl");
+        if (t2) card.appendChild(t2);
       }
       appendListenRow(card, ex.ru);
       const choices = shuffle(ex.choices.slice());
